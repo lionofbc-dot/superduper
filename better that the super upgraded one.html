@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VECTO Browser</title>
+</head>
+<body>
+<script>
+// --- Body ---
+document.body.style.margin = "0";
+document.body.style.background = "black";
+document.body.style.fontFamily = "Arial, sans-serif";
+document.body.style.color = "white";
+
+// --- Top Bar (Browser UI) ---
+const topBar = document.createElement("div");
+topBar.style.position = "fixed";
+topBar.style.top = "0";
+topBar.style.left = "0";
+topBar.style.width = "100%";
+topBar.style.height = "60px";
+topBar.style.background = "#111";
+topBar.style.display = "flex";
+topBar.style.alignItems = "center";
+topBar.style.padding = "10px";
+topBar.style.boxShadow = "0 0 10px #0ff";
+document.body.appendChild(topBar);
+
+// --- Title ---
+const title = document.createElement("div");
+title.innerText = "VECTO";
+title.style.fontSize = "1.5em";
+title.style.fontWeight = "bold";
+title.style.marginRight = "20px";
+title.style.color = "#0ff";
+topBar.appendChild(title);
+
+// --- Search Input ---
+const input = document.createElement("input");
+input.placeholder = "Search or enter URL...";
+input.style.flex = "1";
+input.style.padding = "10px";
+input.style.borderRadius = "10px";
+input.style.border = "none";
+input.style.outline = "none";
+topBar.appendChild(input);
+
+// --- Go Button ---
+const goBtn = document.createElement("button");
+goBtn.innerText = "Go";
+goBtn.style.marginLeft = "10px";
+goBtn.style.padding = "10px";
+goBtn.style.border = "none";
+goBtn.style.borderRadius = "10px";
+goBtn.style.background = "#0ff";
+goBtn.style.cursor = "pointer";
+topBar.appendChild(goBtn);
+
+// --- Browser View ---
+const frame = document.createElement("iframe");
+frame.style.position = "absolute";
+frame.style.top = "60px";
+frame.style.left = "0";
+frame.style.width = "100%";
+frame.style.height = "calc(100% - 60px)";
+frame.style.border = "none";
+document.body.appendChild(frame);
+
+// --- Navigation Function ---
+function go(){
+  let value = input.value.trim();
+
+  if(!value) return;
+
+  // if user types a URL
+  if(value.startsWith("http") || value.includes(".")){
+    if(!value.startsWith("http")){
+      value = "https://" + value;
+    }
+    frame.src = value;
+  } 
+  else {
+    // search fallback
+    window.open(
+      "https://www.google.com/search?q=" + encodeURIComponent(value),
+      "_blank"
+    );
+  }
+}
+
+// click
+goBtn.onclick = go;
+
+// enter key
+input.addEventListener("keydown", e => {
+  if(e.key === "Enter") go();
+});
+</script>
+</body>
+</html>
